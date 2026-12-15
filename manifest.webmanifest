@@ -2,8 +2,15 @@
   "name": "BZA Division Running Staff Link Planner",
   "short_name": "BZA Link Planner",
   "description": "Link duty, HQ rest, PR, leave and family planner for TMR and LP staff",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
+  "lang": "en-IN",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#051c3d",

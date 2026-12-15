@@ -151,6 +151,11 @@ button:focus-visible,summary:focus-visible,.d:focus-visible,.rrow:focus-visible,
 #shmb button{margin:6px 0 0}#tourt{display:block;font-size:17px;margin:4px 0}#tourp{margin:0 0 12px;font-size:15px}
 @media(prefers-color-scheme:light){#shm .dbox,#tour .dbox{background:#fff;color:#0c1a2e}}
 #lkst{font-size:13px;margin-bottom:6px}body.lkd #lkst{font-weight:600;color:#7be0a0}body.lkd #dp,body.lkd #ro2,body.lkd #lk,body.lkd #md,body.lkd #ad,body.lkd #adn{opacity:.75}
+#alsm{position:fixed;inset:0;z-index:130;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}#alsm[hidden]{display:none}
+#alsm .dbox{background:#0e1626;color:#e8f0ff;border:1px solid var(--bd);border-radius:16px;padding:16px;max-width:420px;width:100%;max-height:88vh;overflow:auto}
+.alr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}.alr b{font-size:20px;min-width:62px}.alr span{flex:1;font-size:13px}.alr button{width:auto;margin:0;padding:6px 14px}
+#ra{flex:1 1 130px;width:auto}
+@media(prefers-color-scheme:light){#alsm .dbox{background:#fff;color:#0c1a2e}}
 </style></head><body><div class="w">
 <header><div class="hd"><h1>BZA Division Running Staff Link Planner</h1><div style="display:flex;gap:6px"><select id="lng"><option value="0">English</option><option value="1">తెలుగు</option><option value="2">हिन्दी</option></select><select id="tsz" aria-label="Text size"><option value="0">A</option><option value="1">A+</option><option value="2">A++</option></select><button id="hshare" class="hhelp" aria-label="Share"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button id="hhelp" class="hhelp" aria-label="How to use">?</button></div></div><div class="mu">Where you are, rest and PR from the link rotation</div><button id="hchip" class="chip2" hidden></button></header>
 
@@ -196,7 +201,7 @@ button:focus-visible,summary:focus-visible,.d:focus-visible,.rrow:focus-visible,
 <label>Alarm before sign-on</label>
 <div class="row" id="rl"><label><input type="checkbox" value="60" checked> 1 hr</label><label><input type="checkbox" value="45"> 45 min</label><label><input type="checkbox" value="30"> 30 min</label></div>
 <label><select id="rs"><option value="1">Next duty only</option><option value="7">Next 7 days of duties</option></select></label>
-<div class="row"><button id="rm">Download alarms</button><button id="fs">Share with family</button></div></details></div>
+<div class="row"><button id="ra">Set phone alarms</button><button id="rm" class="sec">Add alarms to calendar (file)</button><button id="fs">Share with family</button></div></details></div>
 
 <div class="c">
 <div class="row"><label>Check date<input type="date" id="dt"></label><label>Time<input type="time" id="tm"></label></div>
@@ -239,7 +244,7 @@ button:focus-visible,summary:focus-visible,.d:focus-visible,.rrow:focus-visible,
 
 <div class="c"><b>Share</b>
 <div class="row"><button id="sp">Share month plan</button><button id="sh">Share home hours</button></div>
-<div class="row"><button id="bs">Share backup file</button><button id="sa2">Share this app</button></div>
+<div class="row"><button id="bs">Share backup file</button></div>
 <button id="rcs">Share roster code</button><div class="mu bkn" style="margin-top:6px"></div>
 <label>Paste a roster code<textarea id="rcv" rows="2"></textarea></label><button id="rci">Import roster code</button>
 <div id="so2" class="mu" style="white-space:pre-wrap;margin-top:8px"></div></div>
@@ -345,6 +350,7 @@ button:focus-visible,summary:focus-visible,.d:focus-visible,.rrow:focus-visible,
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgm" hidden><div class="dbox"><p id="dlgm"></p><div class="row"><button id="dlgn" class="sec">Cancel</button><button id="dlgy">Yes, continue</button></div></div></div>
 <div id="shm" role="dialog" aria-modal="true" aria-labelledby="shmt" hidden><div class="dbox"><b id="shmt">Share</b><div id="shmb"></div><button id="shmx" class="sec">Cancel</button></div></div>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourt" hidden><div class="dbox"><img id="tourlogo" alt="" width="72" height="72" style="display:block;margin:0 auto 10px;border-radius:16px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAMAAADQmBKKAAACQFBMVEUCFTULJU8DG0QADCsFBg4AAAAsRW8pN09zVzEoKTKsh1GVdksXNmaKZjYjPGUaMlo0NDYqGQxVRDAXFBSzl2tIOSoYIzcECBU2JRZnSyhRNhfJpm/9++9ISErt162jfEb26cpzZU9HKg/St4r99Nbnx5JWVVKHa0RoWkY5Q1FOZZG6kldrRhqZcjsEChxPWGr447iThm5qdo46V4cFDCFEXIjEmVqni2TDnWVpamwiLUV8YTq2poiDXSvWyKkHK2NnOg2Ml7J3dW04Unp0hanWs3oYRYwmCwKGe2fbw5a7ongqSojFrIVneqUHAgVaY3SneDSbgVkFBA2bo7gDCBbkzKMLAACutMjj2sdFHAJcQB2JiImhp7o0AAB5UhyRWBSYlIzy05mEjairnIThvYUFEiwOPIFdUDzd0rVDTWFBPkJlbYF9cVp7gpgiHiGCSw+apsSlrcbHvKbju3IAAH8eQG9BLiFccpq6sJa7wM7DxtJLAACvgjy7tqUAAD8AAFUAAP9ddKHWpFrv6+IFCyFcYFyckHXIhSXX08sGDCEHEyc+QD0+YY5mAABjLgBhPyFgXmF+kLalax+gaSPAj1D/AAD/9LgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAuUO4AAAAwHRSTlP+/v7+/gH+/v/////+//7+/////////5b////////////////////////+////1/7///7+2f7//////v/////9//7//v7//P/////9//5N////b/+w/yz+//////8H/////////9b8/////////////P3//wL///7//v8G//8EAwH///+S/////6qt//8F/////////wH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACvjlppAAAgjElEQVR42r2ch3vbRrbo0SwMMIKFbhSCJAixWaQkuqhLkWVrLSmyLde4JC6x/ZLNpie7m2y5b+/ube/eV+597e9958yAJEhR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"><div class="mu" id="tourn"></div><b id="tourt"></b><p id="tourp"></p><div class="row r2"><button id="tourx" class="sec"></button><button id="tourb" class="sec"></button><button id="tourk"></button></div></div></div>
+<div id="alsm" role="dialog" aria-modal="true" aria-labelledby="alsmt" hidden><div class="dbox"><b id="alsmt">Phone alarms</b><div id="alsmn" class="mu" style="margin:4px 0 8px"></div><div id="alsml"></div><div class="row r2" style="margin-top:10px"><button id="alsmc" class="sec">Copy all times</button><button id="alsmf" class="sec">Add alarms to calendar (file)</button></div><button id="alsmx" class="sec" style="margin-top:6px">Close</button></div></div>
 <div id="cab"><div id="cabt"></div><div id="cabd"></div><div id="cabs"></div><div id="cabn"></div><button id="cabx">Close cab mode</button></div>
 <script>
 /* strip < and > from any parsed JSON text (imports, backups, saved data) */
@@ -3763,7 +3769,6 @@ $('sp').onclick=()=>{const n=dn(today),o=[LINKS[S.lk].depot+' '+LINKS[S.lk].role
  r.legs.forEach((g,i)=>a.push(((i==0&&r.alt&&r.alt[wd(d)])||g.tr)+' '+g.f+'-'+g.t+' '+hm(g.on)+'-'+hm(g.of)));o.push(lab(d)+': '+a.join('; ')+(fest(d)?' *'+fest(d):''))}shareTxt(o.join('\n'))};
 $('sh').onclick=()=>{const t=dn(today),N=(+$('fh').value||6)*60,w=stayList(t,t+30).filter(x=>x.b>Tnow()&&x.b-x.a>=N);shareTxt(LINKS[S.lk].depot+' '+LINKS[S.lk].role+' home hours (as per link)\n\n'+(w.map(winTxt).join('\n\n')||'-'))};
 $('bs').onclick=()=>{const o={};KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v}catch(e){}});shareFile(JSON.stringify(o),'rjy-backup.json','application/json');bkMark()};
-$('sa2').onclick=async()=>{try{const r=await fetch(location.href);if(!r.ok)throw 0;await shareFile(await r.text(),'bza-running-staff-link-planner.html','text/html')}catch(e){$('so2').textContent='To share the app, forward the HTML file itself (for example on WhatsApp) from where it is saved. A file opened from the phone cannot copy itself.'}};
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=c=>JSON.parse(decodeURIComponent(escape(atob(c))));
 $('rcs').onclick=()=>shareTxt('RJYROSTER:'+enc(LB));
 $('rci').onclick=()=>{try{const a=dec($('rcv').value.trim().replace(/^RJYROSTER:/,''));if(!Array.isArray(a))throw 0;
@@ -4283,7 +4288,7 @@ $('lk').value=S.lk;$('ad').value=S.ad;$('dt').value=S.dt;$('tm').value=S.tm;fill
 
 /* ---------- review fixes: button hierarchy, labels, backup line ---------- */
 try{
- ['pfn','pfc','lsh','lpr','sh','bs','sa2','rcs','fs','fs2','fc','lks','las','rs4','rpr','rcsv','sfe','cv'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.add('sec')});
+ ['pfn','pfc','lsh','lpr','sh','bs','rcs','fs','fs2','fc','lks','las','rs4','rpr','rcsv','sfe','cv'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.add('sec')});
  ['pfd','sfx','abclr'].forEach(function(i){var e=document.getElementById(i);if(e)e.classList.add('dng')});
  [['pv','Previous month'],['nx','Next month'],['rdp','Previous day'],['rdn','Next day']].forEach(function(a){var e=document.getElementById(a[0]);if(e)e.setAttribute('aria-label',a[1])});
  var tb=document.querySelector('#tabs button.on');if(tb)tb.setAttribute('aria-current','page');
@@ -4430,7 +4435,7 @@ function waText(g){let w=g.wa;
 guideRender();
 
 /* ================= v2.0 additions ================= */
-const APP_VER='v2.1',APP_DATE='6 Dec 2026';
+const APP_VER='v2.2',APP_DATE='6 Dec 2026';
 $('ver').textContent=APP_VER+' \u00b7 '+APP_DATE;
 
 /* guide: new step + what's new */
@@ -4440,9 +4445,9 @@ $('ver').textContent=APP_VER+' \u00b7 '+APP_DATE;
   ['షేర్, అన్‌డూ, లోపాల నివేదిక','పైన ఉన్న షేర్ గుర్తు నొక్కి నెల ప్లాన్, ఇంటి గంటలు, కుటుంబ సందేశం, క్యాలెండర్, సెలవు దరఖాస్తు, రోస్టర్, బ్యాకప్ లేదా యాప్‌ను షేర్ చేయండి. ఏదైనా తొలగించాక కనిపించే సందేశంలో ‘అన్‌డూ’ నొక్కితే అది తిరిగి వస్తుంది. లింక్ డేటాలో తప్పు కనిపిస్తే ‘క్యాలెండర్’ పేజీలో ‘డేటా లోపం నివేదించండి’ నొక్కండి; వివరాలు ముందే నింపబడతాయి.'],
   ['शेयर, पूर्ववत और त्रुटि रिपोर्ट','ऊपर शेयर आइकन दबाकर माह की योजना, घर के घंटे, परिवार संदेश, कैलेंडर, छुट्टी आवेदन, रोस्टर, बैकअप या ऐप शेयर करें। कुछ हटाने के बाद दिखने वाले संदेश में ‘पूर्ववत करें’ दबाने पर वह वापस आ जाता है। लिंक डेटा में गलती दिखे तो ‘कैलेंडर’ पेज पर ‘डेटा में त्रुटि बताएँ’ दबाएँ; विवरण पहले से भरा होगा।']];
  const wn=[
-  {t:'What\u2019s new in v2.1 (6 Dec 2026)',l:['Install on your phone and use offline (when opened from the web link).','Profile with the name of the TMR / LP; set position by link day or by train from HQ.','Undo after deleting; reminder to take a backup.','Report a data error button with details filled in; link data date is shown.','Share menu, first-time tour, guide in English, Telugu and Hindi.','Save and lock your depot, link and position so they cannot change by accident.']},
-  {t:'v2.1 లో కొత్తవి (6 డిసెంబర్ 2026)',l:['వెబ్ లింక్ నుండి తెరిస్తే ఫోన్‌లో ఇన్‌స్టాల్ చేసుకుని ఇంటర్నెట్ లేకుండా వాడవచ్చు.','TMR / LP పేరుతో ప్రొఫైల్; లింక్ రోజు లేదా HQ నుండి రైలు ద్వారా స్థానం నమోదు.','తొలగించిన తర్వాత అన్‌డూ; బ్యాకప్ గుర్తుచేయడం.','వివరాలు ముందే నింపిన ‘డేటా లోపం నివేదించండి’ బటన్; లింక్ డేటా తేదీ చూపుతుంది.','షేర్ మెనూ, మొదటిసారి పరిచయం, ఇంగ్లీష్, తెలుగు, హిందీలో గైడ్.','డిపో, లింక్, స్థానాన్ని సేవ్ చేసి లాక్ చేయవచ్చు, అవి పొరపాటున మారవు.']},
-  {t:'v2.1 में नया क्या है (6 दिसंबर 2026)',l:['वेब लिंक से खोलने पर फ़ोन में इंस्टॉल करके बिना इंटरनेट के उपयोग कर सकते हैं।','TMR / LP के नाम के साथ प्रोफ़ाइल; लिंक दिन या HQ से ट्रेन के आधार पर स्थिति तय करें।','हटाने के बाद पूर्ववत करने की सुविधा; बैकअप की याद दिलाना।','विवरण पहले से भरा ‘डेटा में त्रुटि बताएँ’ बटन; लिंक डेटा की तारीख दिखती है।','शेयर मेनू, पहली बार का परिचय, अंग्रेज़ी, तेलुगु और हिंदी में गाइड।','डिपो, लिंक और स्थिति को सहेजकर लॉक करें ताकि गलती से न बदलें।']}];
+  {t:'What\u2019s new in v2.2 (6 Dec 2026)',l:['Install on your phone and use offline (when opened from the web link).','Profile with the name of the TMR / LP; set position by link day or by train from HQ.','Undo after deleting; reminder to take a backup.','Report a data error button with details filled in; link data date is shown.','Share menu, first-time tour, guide in English, Telugu and Hindi.','Save and lock your depot, link and position so they cannot change by accident.','Set phone alarms from your sign-on times (Android) and download your month\u2019s detailed duty as a PDF. The Share this app option is removed.']},
+  {t:'v2.2 లో కొత్తవి (6 డిసెంబర్ 2026)',l:['వెబ్ లింక్ నుండి తెరిస్తే ఫోన్‌లో ఇన్‌స్టాల్ చేసుకుని ఇంటర్నెట్ లేకుండా వాడవచ్చు.','TMR / LP పేరుతో ప్రొఫైల్; లింక్ రోజు లేదా HQ నుండి రైలు ద్వారా స్థానం నమోదు.','తొలగించిన తర్వాత అన్‌డూ; బ్యాకప్ గుర్తుచేయడం.','వివరాలు ముందే నింపిన ‘డేటా లోపం నివేదించండి’ బటన్; లింక్ డేటా తేదీ చూపుతుంది.','షేర్ మెనూ, మొదటిసారి పరిచయం, ఇంగ్లీష్, తెలుగు, హిందీలో గైడ్.','డిపో, లింక్, స్థానాన్ని సేవ్ చేసి లాక్ చేయవచ్చు, అవి పొరపాటున మారవు.','సైన్-ఆన్ సమయాల నుండి ఫోన్ అలారాలు సెట్ చేయవచ్చు (ఆండ్రాయిడ్); నెల వివరమైన డ్యూటీని PDFగా డౌన్‌లోడ్ చేయవచ్చు. ‘యాప్ షేర్’ ఎంపిక తొలగించబడింది.']},
+  {t:'v2.2 में नया क्या है (6 दिसंबर 2026)',l:['वेब लिंक से खोलने पर फ़ोन में इंस्टॉल करके बिना इंटरनेट के उपयोग कर सकते हैं।','TMR / LP के नाम के साथ प्रोफ़ाइल; लिंक दिन या HQ से ट्रेन के आधार पर स्थिति तय करें।','हटाने के बाद पूर्ववत करने की सुविधा; बैकअप की याद दिलाना।','विवरण पहले से भरा ‘डेटा में त्रुटि बताएँ’ बटन; लिंक डेटा की तारीख दिखती है।','शेयर मेनू, पहली बार का परिचय, अंग्रेज़ी, तेलुगु और हिंदी में गाइड।','डिपो, लिंक और स्थिति को सहेजकर लॉक करें ताकि गलती से न बदलें।','साइन-ऑन समय से फ़ोन अलार्म सेट करें (एंड्रॉइड) और माह की विस्तृत ड्यूटी PDF में डाउनलोड करें। ‘ऐप शेयर’ विकल्प हटा दिया गया है।']}];
  GUIDE.forEach((g,i)=>{g.s.splice(g.s.length-1,0,add[i]);g.wn=wn[i]});
  const _gr=guideRender;
  guideRender=function(){_gr();const g=GUIDE[GUL]||GUIDE[0];$('gb').insertAdjacentHTML('beforeend','<details><summary>'+esc(g.wn.t)+'</summary><ul style="margin:6px 0 0;padding-left:20px">'+g.wn.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>')};
@@ -4473,7 +4478,7 @@ $('ver').textContent=APP_VER+' \u00b7 '+APP_DATE;
 
 /* 6. one Share menu */
 (function(){
- const ids=['sp','sh','fs2','fc','las','rsh','bs','sa2'];
+ const ids=['mpdf','sp','sh','fs2','fc','las','rsh','bs'];
  const close=()=>{$('shm').hidden=true};
  $('hshare').onclick=()=>{const b=$('shmb');b.innerHTML='';
   ids.filter(i=>$(i)).forEach(i=>{const x=document.createElement('button');x.className='sec';x.textContent=$(i).textContent;x.onclick=()=>{close();$(i).click()};b.appendChild(x)});
@@ -4550,5 +4555,149 @@ if(LI)applyLang();
  "Choose a link first":["ముందు లింక్ ఎంచుకోండి","पहले लिंक चुनें"]});
  if(LI)applyLang();
  lkApply();
+})();
+
+/* ================= v2.2 ================= */
+/* ---- A. phone alarms (Clock app) ---- */
+(function(){
+ const copy=s=>{try{if(navigator.clipboard){navigator.clipboard.writeText(s).then(()=>toast(X('Copied')));return}}catch(e){}const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(X('Copied'))}catch(e){}a.remove()};
+ const list=()=>{const al=[...document.querySelectorAll('#rl input:checked')].map(x=>+x.value);if(!al.length)al.push(60);
+  const nw=new Date(),n=dn(today),Tm=n*1440+nw.getHours()*60+nw.getMinutes(),days=+$('rs').value,m=new Map();
+  for(let k=0;k<=6;k+=3)legs(n+k).forEach(g=>{if(g.s>Tm&&g.s<Tm+days*1440)m.set(g.s+g.tr,g)});
+  let ev=[...m.values()].sort((a,b)=>a.s-b.s);if(days==1)ev=ev.slice(0,1);
+  const out=[];ev.forEach(g=>al.forEach(a=>out.push({t:g.s-a,g,a})));
+  return{Tm,rows:out.filter(o=>o.t>Tm).sort((x,y)=>x.t-y.t)}};
+ const isAnd=/Android/i.test(navigator.userAgent||'');
+ const setAlarm=o=>{const hh=+hm(o.t).slice(0,2),mm=+hm(o.t).slice(3),msg='Sign-on '+o.g.tr.replace(/[^A-Za-z0-9\/ ]/g,'')+' '+o.g.f+'-'+o.g.t;
+  if(!isAnd){toastAct(X('Phone alarm links work on Android phones. On other phones use the calendar file or set alarms manually.'),X('Copy'),()=>copy(hm(o.t)),9000);return}
+  let left=false;const ov=()=>{if(document.visibilityState==='hidden')left=true};document.addEventListener('visibilitychange',ov);
+  const u='intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR='+hh+';i.android.intent.extra.alarm.MINUTES='+mm+';S.android.intent.extra.alarm.MESSAGE='+encodeURIComponent(msg)+';B.android.intent.extra.alarm.SKIP_UI=true;end';
+  location.href=u;
+  setTimeout(()=>{document.removeEventListener('visibilitychange',ov);if(!left)toastAct(X('Clock app did not open. Set this alarm manually:')+' '+hm(o.t),X('Copy'),()=>copy(hm(o.t)),10000)},1800)};
+ const show=()=>{const {Tm,rows}=list(),b=$('alsml');b.innerHTML='';
+  $('alsmn').textContent=X('Set it closer to the time (phones accept one-time alarms only within the next 24 hours).');
+  if(!rows.length){b.innerHTML='<div class="mu">'+esc(X('No upcoming duties in the selected range.'))+'</div>'}
+  rows.forEach(o=>{const d=document.createElement('div');d.className='alr';
+   const near=o.t-Tm<=1440;
+   d.innerHTML='<b>'+hm(o.t)+'</b><span>'+esc(lab(Math.floor(o.t/1440)))+'<br>'+esc(o.g.tr)+' '+esc(o.g.f)+'&rarr;'+esc(o.g.t)+' &middot; '+esc(X('Next sign-on:').replace(':',''))+' '+hm(o.g.s)+' ('+o.a+' min)</span>';
+   const bt=document.createElement('button');
+   if(near){bt.textContent=X('Set');bt.onclick=()=>setAlarm(o)}else{bt.textContent=X('Set');bt.disabled=true;bt.title=X('Set it closer to the time (phones accept one-time alarms only within the next 24 hours).')}
+   d.appendChild(bt);b.appendChild(d)});
+  $('alsmc').onclick=()=>copy(rows.map(o=>lab(Math.floor(o.t/1440))+' '+hm(o.t)+' - '+o.g.tr+' '+o.g.f+'-'+o.g.t).join('\n'));
+  $('alsmt').textContent=X('Phone alarms');$('alsmf').textContent=X('Add alarms to calendar (file)');$('alsmx').textContent=X('Close');
+  $('alsm').hidden=false};
+ $('ra').onclick=show;$('alsmx').onclick=()=>{$('alsm').hidden=true};$('alsmf').onclick=()=>{$('alsm').hidden=true;$('rm').click()};
+ $('alsm').onclick=e=>{if(e.target===$('alsm'))$('alsm').hidden=true};
+})();
+
+/* ---- B. month duty PDF (built in the app, no internet needed) ---- */
+(function(){
+ const WDE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MNE=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const W={' ':278,'!':278,'"':355,'#':556,'$':556,'%':889,'&':667,"'":191,'(':333,')':333,'*':389,'+':584,',':278,'-':333,'.':278,'/':278,':':278,';':278,'<':584,'=':584,'>':584,'?':556,'@':1015,'[':278,'\\':278,']':278,'^':469,'_':556,'`':333,'{':334,'|':260,'}':334,'~':584};
+ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((c,i)=>W[c]=[667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611][i]);
+ 'abcdefghijklmnopqrstuvwxyz'.split('').forEach((c,i)=>W[c]=[556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500][i]);
+ '0123456789'.split('').forEach(c=>W[c]=556);
+ const wid=(s,z,b)=>{let w=0;for(const c of s)w+=(W[c]||556);return w*z/1000*(b?1.07:1)};
+ const pt=s=>String(s==null?'':s).replace(/\u2192/g,'->').replace(/[\u00b7\u2022]/g,'-').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2605/g,'*').replace(/[^\x20-\x7e]/g,'?');
+ const pe=s=>pt(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+ const wrap=(s,w,z,b)=>{const out=[];let cur='';pt(s).split(' ').forEach(x=>{const n=cur?cur+' '+x:x;if(cur&&wid(n,z,b)>w){out.push(cur);cur=x}else cur=n});if(cur)out.push(cur);return out.length?out:['']};
+ const build=pages=>{const o=[];o[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  o[2]='<< /Type /Pages /Kids ['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+'] /Count '+pages.length+' >>';
+  o[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  o[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  pages.forEach((c,i)=>{const n=5+i*2,s=c.join('\n');o[n]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(n+1)+' 0 R >>';o[n+1]='<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream'});
+  let out='%PDF-1.4\n';const off=[];for(let i=1;i<o.length;i++){off[i]=out.length;out+=i+' 0 obj\n'+o[i]+'\nendobj\n'}
+  const x=out.length;out+='xref\n0 '+o.length+'\n0000000000 65535 f \n'+off.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+o.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';
+  const b=new Uint8Array(out.length);for(let i=0;i<out.length;i++)b[i]=out.charCodeAt(i)&255;return b};
+ const fmtT=t=>hm(t)+(t>=2880?' (+2)':t>=1440?' (+1)':'');
+ const fae=t=>{const d=Math.floor(t/1440);return hm(t)+' '+WDE[wd(d)]+' '+new Date(d*864e5).getUTCDate()};
+ window.monthPdf=function(){
+  const mo=S.mo||S.dt.slice(0,7),y=+mo.slice(0,4),m=+mo.slice(5)-1,f=dn(y+'-'+pad(m+1)+'-01'),dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  const k0=LINKS[S.lk];if(!k0){toast(X('Choose a link first'));return}
+  const p0=(typeof pfCur==='function'&&pfCur())||null,st=L().step||1;
+  const homes=stayList(f,f+dim);
+  const pos=S.md=='man'?'Man number '+(Math.floor((S.adn-1)/st)+1)+' (link start '+S.ad+')':S.md=='trn'?'Link day '+S.adn+' on '+S.ad+' (train from HQ)':'Link day '+S.adn+' on '+S.ad;
+  const lkName=$('lk')&&$('lk').selectedOptions[0]?$('lk').selectedOptions[0].textContent.trim():S.lk;
+  /* gather rows */
+  const rows=[];let cDuty=0,cPR=0,cLv=0,cHQ=0,km=0;
+  for(let d=f;d<f+dim;d++){
+   const r=L().days[idx(d)],kk=at(d*1440+1439,d),lv=LD[ds(d)],c4=[];let prev=-1;
+   r.legs.forEach((g,i)=>{const a=[g.on,g.dp,g.ar,g.of].map(x=>{let q=x;while(q<prev)q+=1440;prev=q;return q});
+    const tr=(i==0&&r.alt&&r.alt[wd(d)])||g.tr;
+    c4.push({t:tr+'   '+g.f+' -> '+g.t,b:1});
+    c4.push({t:'Sign-on '+fmtT(a[0])+'  |  Dep '+fmtT(a[1])+'  |  Arr '+fmtT(a[2])+'  |  Sign-off '+fmtT(a[3])+(g.km?'  |  '+g.km+' km':''),b:0});
+    km+=parseInt(g.km)||0});
+   if(r.legs.length)cDuty++;
+   homes.filter(x=>Math.floor(x.a/1440)==d).forEach(x=>c4.push({t:'Home: '+fae(x.a)+' -> '+fae(x.b)+' ('+dur(x.b-x.a)+')',b:0,g:1}));
+   const fv=FX[ds(d)]||FX[ds(d).slice(5)];if(fv)c4.push({t:'* '+fv.split('|')[0],b:0,g:1});
+   if(r.note)c4.push({t:'Note: '+r.note,b:0,g:1});
+   if(!c4.length)c4.push({t:'No duty',b:0,g:1});
+   let sl,col;
+   if(r.p){sl='PR day';col=[.2,.65,.35];cPR++}
+   else if(kk.k=='hq'){sl=r.a?'At HQ - arrival rest':'At HQ';col=[.18,.45,.85];cHQ++}
+   else if(kk.k=='os'){sl='Out of HQ at '+kk.at;col=[.95,.55,.15]}
+   else{sl='On duty at midnight';col=[.85,.25,.3]}
+   const sls=[sl];if(lv){sls.push('Leave ('+(lv.t=='taken'?'taken':'planned')+')'+(lv.n?': '+lv.n:''));cLv++}
+   rows.push({d,c1:WDE[wd(d)]+' '+pad(d-f+1)+' '+MNE[m].slice(0,3),c2:'D'+(idx(d)+1),c3:sls,c4,col,pr:!!r.p,lv:!!lv})}
+  /* layout */
+  const PW=595.28,PH=841.89,M=30,LH=10.5,CWd=[62,34,100,339],XC=[M,M+62,M+96,M+196],pages=[];let c,Y;
+  const txt=(x,y,s,z,b,col)=>c.push('BT /'+(b?'F2':'F1')+' '+z+' Tf '+(col||'0.08 0.12 0.2')+' rg '+x.toFixed(1)+' '+y.toFixed(1)+' Td ('+pe(s)+') Tj ET');
+  const rect=(x,y,w,h,col)=>c.push(col+' rg '+x.toFixed(1)+' '+y.toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+' re f');
+  const hl=(y,x1,x2)=>c.push('0.75 0.78 0.84 RG 0.4 w '+x1+' '+y.toFixed(1)+' m '+x2+' '+y.toFixed(1)+' l S');
+  const head=()=>{rect(M,Y-16,PW-2*M,16,'0.02 0.11 0.24');['Date','Day','Status','Duty details (as per link)'].forEach((h,i)=>txt(XC[i]+4,Y-11.5,h,8,1,'1 1 1'));Y-=16};
+  const np=()=>{c=[];pages.push(c);Y=PH-M};
+  np();
+  rect(M,Y-46,PW-2*M,46,'0.02 0.11 0.24');txt(M+12,Y-20,'BZA Division Running Staff Link Planner',15,1,'1 1 1');txt(M+12,Y-37,'Monthly detailed duty plan - '+MNE[m]+' '+y,10.5,0,'0.8 0.87 0.98');Y-=58;
+  const info=[['Name',(p0&&p0.name)||'-'],['Designation',S.ro],['Depot',S.dp],['Link',lkName],['Position',pos]];
+  const half=[info.slice(0,3),info.slice(3)];
+  txt(M,Y-8,'Name: '+info[0][1]+'    Designation: '+info[1][1]+'    Depot: '+info[2][1],9,0);Y-=13;
+  wrap('Link: '+info[3][1],PW-2*M,9).forEach(l=>{txt(M,Y-8,l,9,0);Y-=12});
+  txt(M,Y-8,'Position: '+info[4][1],9,0);Y-=13;
+  txt(M,Y-8,'Month summary:  days with duty '+cDuty+'   |   PR days '+cPR+'   |   leave days '+cLv+'   |   days ending at HQ '+cHQ+'   |   total km '+km,9,1);Y-=13;
+  txt(M,Y-8,'Day = link day. SO = sign-on, Dep = departure, Arr = arrival, (+1) = next day. Colour bar: blue HQ, orange out of HQ, red on duty, green PR.',7.5,0,'0.35 0.4 0.5');Y-=14;
+  head();
+  rows.forEach(rw=>{
+   const l3=[];rw.c3.forEach(s=>wrap(s,CWd[2]-8,8.5,1).forEach(x=>l3.push(x)));
+   const l4=[];rw.c4.forEach(o=>wrap(o.t,CWd[3]-8,o.b?8.5:8,o.b).forEach(x=>l4.push({t:x,b:o.b,g:o.g})));
+   const h=Math.max(1,l3.length,l4.length)*LH+7;
+   if(Y-h<M+34){np();head()}
+   if(rw.pr)rect(M,Y-h,PW-2*M,h,'0.9 0.97 0.92');else if(rw.lv)rect(M,Y-h,PW-2*M,h,'1 0.97 0.85');
+   rect(M,Y-h,3,h,rw.col.join(' '));
+   txt(XC[0]+6,Y-10,rw.c1,8.5,1);txt(XC[1]+4,Y-10,rw.c2,8.5,0);
+   l3.forEach((s,i)=>txt(XC[2]+4,Y-10-i*LH,s,8.5,i==0,i==0?rw.col.map(v=>(v*.7).toFixed(2)).join(' '):'0.45 0.3 0.05'));
+   l4.forEach((o,i)=>txt(XC[3]+4,Y-10-i*LH,o.t,o.b?8.5:8,o.b,o.g?'0.35 0.4 0.5':'0.08 0.12 0.2'));
+   hl(Y-h,M,PW-M);Y-=h});
+  if(Y<M+60){np()}
+  wrap('Duty details are as per the link transcribed in the app. Always verify with the official link, rules and norms. Home hours use the travel buffers set in the app. Leave marks are from this phone.',PW-2*M,7.5).forEach((l,i)=>txt(M,Y-14-i*10,l,7.5,0,'0.35 0.4 0.5'));
+  const N=pages.length;pages.forEach((pg,i)=>{c=pg;hl(34,M,PW-M);txt(M,24,'Prepared by A Madhu Babu, Sr PTMR-RJY  |  Corrections and suggestions: andemadhubabu@gmail.com',7.5,0,'0.35 0.4 0.5');const s='Page '+(i+1)+' of '+N;txt(PW-M-wid(s,7.5),24,s,7.5,0,'0.35 0.4 0.5')});
+  const nm=((p0&&p0.name)||S.dp).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'duty';
+  dl(build(pages),'BZA_Duty_'+nm+'_'+mo+'.pdf','application/pdf');toast(X('PDF ready'))};
+ const b=document.createElement('button');b.id='mpdf';b.className='sec';b.textContent='Download month duty PDF';b.style.marginTop='10px';
+ $('ms').parentNode.appendChild(b);b.onclick=window.monthPdf;
+})();
+
+/* ---- C. guide wording ---- */
+(function(){
+ const up=(i,re,fn)=>{const g=GUIDE[i],k=g.s.findIndex(x=>re.test(x[0].replace(/^\d+\.\s*/,'')));if(k>=0)g.s[k][1]=fn(g.s[k][1]);else console.log('guide step not found',i,re)};
+ up(0,/^Alarms$/,()=>'On the Today page open Alarms and sharing, choose how long before sign-on you want an alarm, then tap Set phone alarms. A list of your next sign-ons opens; tap Set next to each one to put it in your phone\u2019s Clock app (Android). Phones accept one-time alarms only for the next 24 hours, so set later ones closer to the time. You can also tap Add alarms to calendar (file) and open the downloaded file to add reminders to your calendar.');
+ up(1,/^అలారాలు$/,()=>'‘ఈ రోజు’ పేజీలో ‘అలారాలు, షేర్’ తెరిచి, సైన్-ఆన్‌కు ఎంత సమయం ముందు అలారం కావాలో ఎంచుకుని ‘ఫోన్ అలారాలు సెట్ చేయండి’ నొక్కండి. రాబోయే సైన్-ఆన్‌ల జాబితా తెరుచుకుంటుంది; ప్రతిదాని పక్కన ‘సెట్’ నొక్కితే అది మీ ఫోన్ క్లాక్ యాప్‌లో చేరుతుంది (ఆండ్రాయిడ్). ఫోన్ ఒకసారి అలారాలను తదుపరి 24 గంటల్లోపే అంగీకరిస్తుంది, కాబట్టి తరువాతి వాటిని సమయం దగ్గరపడినప్పుడు సెట్ చేయండి. ‘క్యాలెండర్‌కు అలారాలు చేర్చండి (ఫైల్)’ నొక్కి, డౌన్‌లోడ్ అయిన ఫైల్‌ను తెరిచి క్యాలెండర్‌లో రిమైండర్లు కూడా చేర్చవచ్చు.');
+ up(2,/^अलार्म$/,()=>'‘आज’ पेज पर ‘अलार्म और शेयर’ खोलकर चुनें कि साइन-ऑन से कितनी देर पहले अलार्म चाहिए, फिर ‘फ़ोन अलार्म सेट करें’ दबाएँ। आने वाले साइन-ऑन की सूची खुलती है; हर एक के आगे ‘सेट’ दबाने पर वह फ़ोन के क्लॉक ऐप में जुड़ जाता है (एंड्रॉइड)। फ़ोन एकबारगी अलार्म केवल अगले 24 घंटों के लिए स्वीकार करता है, इसलिए बाद वाले अलार्म समय नज़दीक आने पर सेट करें। ‘कैलेंडर में अलार्म जोड़ें (फ़ाइल)’ दबाकर डाउनलोड हुई फ़ाइल खोलकर कैलेंडर में रिमाइंडर भी जोड़ सकते हैं।');
+ up(0,/^Calendar$/,t=>t+' Tap Download month duty PDF under the calendar to save the detailed duty for the month shown (trains, sign-on and sign-off times, rest at HQ, PR and leave) as a PDF.');
+ up(1,/^క్యాలెండర్$/,t=>t+' క్యాలెండర్ కింద ‘నెల డ్యూటీ PDF డౌన్‌లోడ్’ నొక్కితే చూపుతున్న నెల వివరమైన డ్యూటీ (రైళ్లు, సైన్-ఆన్/సైన్-ఆఫ్ సమయాలు, HQలో విశ్రాంతి, PR, సెలవు) PDFగా సేవ్ అవుతుంది.');
+ up(2,/^कैलेंडर$/,t=>t+' कैलेंडर के नीचे ‘माह की ड्यूटी PDF डाउनलोड’ दबाने पर दिख रहे माह की विस्तृत ड्यूटी (ट्रेनें, साइन-ऑन/साइन-ऑफ समय, HQ में विश्राम, PR, छुट्टी) PDF में सहेजी जाती है।');
+ up(0,/^Share, undo/,()=>'Tap the share icon at the top to share the month plan, home hours, family message, calendar, leave application, roster or backup. After deleting something, tap Undo in the message that appears. If you find wrong link data, tap Report a data error on the Calendar page; the details are filled in for you.');
+ up(1,/^షేర్, అన్/,()=>'పైన ఉన్న షేర్ గుర్తు నొక్కి నెల ప్లాన్, ఇంటి గంటలు, కుటుంబ సందేశం, క్యాలెండర్, సెలవు దరఖాస్తు, రోస్టర్ లేదా బ్యాకప్‌ను షేర్ చేయండి. ఏదైనా తొలగించాక కనిపించే సందేశంలో ‘అన్‌డూ’ నొక్కితే అది తిరిగి వస్తుంది. లింక్ డేటాలో తప్పు కనిపిస్తే ‘క్యాలెండర్’ పేజీలో ‘డేటా లోపం నివేదించండి’ నొక్కండి; వివరాలు ముందే నింపబడతాయి.');
+ up(2,/^शेयर, पूर्ववत/,()=>'ऊपर शेयर आइकन दबाकर माह की योजना, घर के घंटे, परिवार संदेश, कैलेंडर, छुट्टी आवेदन, रोस्टर या बैकअप शेयर करें। कुछ हटाने के बाद दिखने वाले संदेश में ‘पूर्ववत करें’ दबाने पर वह वापस आ जाता है। लिंक डेटा में गलती दिखे तो ‘कैलेंडर’ पेज पर ‘डेटा में त्रुटि बताएँ’ दबाएँ; विवरण पहले से भरा होगा।');
+ Object.assign(TR,{
+ "Set phone alarms":["ఫోన్ అలారాలు సెట్ చేయండి","फ़ोन अलार्म सेट करें"],
+ "Add alarms to calendar (file)":["క్యాలెండర్‌కు అలారాలు చేర్చండి (ఫైల్)","कैलेंडर में अलार्म जोड़ें (फ़ाइल)"],
+ "Phone alarms":["ఫోన్ అలారాలు","फ़ोन अलार्म"],"Set":["సెట్","सेट"],"Copy all times":["అన్ని సమయాలు కాపీ చేయండి","सभी समय कॉपी करें"],
+ "Close":["మూసివేయి","बंद करें"],"Copy":["కాపీ","कॉपी"],"Copied":["కాపీ అయింది","कॉपी हुआ"],
+ "No upcoming duties in the selected range.":["ఎంచుకున్న వ్యవధిలో రాబోయే డ్యూటీలు లేవు.","चुनी गई अवधि में कोई आगामी ड्यूटी नहीं।"],
+ "Set it closer to the time (phones accept one-time alarms only within the next 24 hours).":["సమయం దగ్గరపడినప్పుడు సెట్ చేయండి (ఫోన్ ఒకసారి అలారాలను తదుపరి 24 గంటల్లోపే అంగీకరిస్తుంది).","समय नज़दीक आने पर सेट करें (फ़ोन एकबारगी अलार्म केवल अगले 24 घंटों के भीतर स्वीकार करता है)।"],
+ "Clock app did not open. Set this alarm manually:":["క్లాక్ యాప్ తెరుచుకోలేదు. ఈ అలారాన్ని మీరే సెట్ చేయండి:","क्लॉक ऐप नहीं खुला। यह अलार्म खुद सेट करें:"],
+ "Phone alarm links work on Android phones. On other phones use the calendar file or set alarms manually.":["ఫోన్ అలారం లింకులు ఆండ్రాయిడ్ ఫోన్లలో పనిచేస్తాయి. ఇతర ఫోన్లలో క్యాలెండర్ ఫైల్ వాడండి లేదా మీరే అలారాలు సెట్ చేయండి.","फ़ोन अलार्म लिंक एंड्रॉइड फ़ोन पर काम करते हैं। अन्य फ़ोन पर कैलेंडर फ़ाइल उपयोग करें या अलार्म खुद सेट करें।"],
+ "Download month duty PDF":["నెల డ్యూటీ PDF డౌన్‌లోడ్","माह की ड्यूटी PDF डाउनलोड"],"PDF ready":["PDF సిద్ధమైంది","PDF तैयार"]});
+ if(LI)applyLang();guideRender();
 })();
 </script></body></html>

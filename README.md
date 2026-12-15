@@ -8,7 +8,7 @@ A free, single-page web app for TMR and LP running staff. It shows, from the lin
 - Your profile and data are stored only on your own phone. Nothing is uploaded.
 - When opened from the web link it can be installed on the home screen and used offline.
 
-Current version: **v2.1** (6 Dec 2026).
+Current version: **v2.2** (6 Dec 2026).
 
 ## Files
 
@@ -39,8 +39,12 @@ Open the link in Chrome, then use the menu (three dots) > **Add to Home screen**
 ## Updating the app
 
 1. Upload the new `index.html` (same name) and commit. If you changed anything else, upload it too.
-2. In `sw.js`, change the version in the line `const V='bza-link-planner-v2.1';` (for example to `v2.1`) so phones refresh their saved copy.
+2. In `sw.js`, change the version in the line `const V='bza-link-planner-v2.2';` (for example to `v2.1`) so phones refresh their saved copy.
 3. Phones that are online pick up the new version the next time the app is opened (sometimes after a second open).
+
+## Make an Android APK
+
+The app is already installable from Chrome (menu > Install app). If you also want a real `.apk` file, follow [docs/APK_Guide.md](docs/APK_Guide.md). It uses the free PWABuilder website, needs no coding, and the APK always shows the latest version of the hosted app.
 
 ## Important notes
 
